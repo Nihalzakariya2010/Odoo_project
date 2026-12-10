@@ -1,32 +1,19 @@
 from odoo import api, fields, models
 
-class EstateProperty(models.Model):
-    _name = 'estate.property'
-    _description = 'Estate Property'
+class EstateProperties(models.Model):
+    _name = 'estate.properties'
+    _description = 'Estate description'
 
-    name = fields.Char(string='Name', required=True)
-    description = fields.Text(string='Description')
-    postal_code = fields.Char(string='Postal Code', required=True)
-    date_available = fields.Date(string='Date Available', required=True, copy=False, default=lambda self: fields.Date.today())
-    expected_price = fields.Float(string='Expected Price', required=True)
-    selling_price = fields.Float(string='Selling Price', required=True, readonly=True, copy=False)
-    bedrooms = fields.Integer(string='Bedrooms', required=True, default=2)
-    facades = fields.Integer(string='Facades')
-    living_area = fields.Integer(string='Living Area (sqm)')
-    garden = fields.Boolean(string='Garden')
-    garage = fields.Boolean(string='Garage')
-    garden_area = fields.Integer(string='Garden Area (sqm)')
-    garden_orientation = fields.Selection([
-        ('north', 'North'),
-        ('south', 'South'),
-        ('east', 'East'),
-        ('west', 'West'),
-    ], string="Garden Orientation")
-    active = fields.Boolean(string='Active', default=True)
-    state = fields.Selection([
-        ('new', 'New'),
-        ('offer_received', 'Offer Received'),
-        ('offer_accepted', 'Offer Accepted'),
-        ('sold', 'Sold'),
-        ('canceled', 'Canceled'),
-    ], string='Status', required=True, copy=False, default='new')
+    property_name = fields.Char(string='property Name',required=True)
+    description = fields.Char(string='description')
+    postal_code = fields.Char(string='postal code',required=True)
+    date_available = fields.Date(string='date available',required=True)
+    expected_price = fields.Float(string='expected price',required=True)
+    selling_price = fields.Float(string='selling price',required=True)
+    bedrooms = fields.Integer(string='bedrooms',required=True)
+    facades = fields.Integer(string='facades')
+    living_area = fields.Integer(string='living area')
+    garden = fields.Boolean(string='garden')
+    garage = fields.Boolean(string='garage')
+    garden_area = fields.Integer(string='garden area')
+    garden_orientation = fields.Selection([  ('north', 'North'),('south', 'South'),('east', 'East'),('west', 'West'),],string="Garden Orientation")
